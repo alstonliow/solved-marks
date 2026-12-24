@@ -2,16 +2,8 @@
 
 ## 0.1.3
 
-- A simple green check instead of an emoji.
+First public release.
 
-## 0.1.2
-
-- Clearer tooltips and messages.
-
-## 0.1.1
-
-- The check is green.
-
-## 0.1.0
-
-- First version.
+- Mark solved problems with a green check in the Explorer.
+- See the number of solved problems next to each folder.
+- Group files by name, by leading number, or not at all.
