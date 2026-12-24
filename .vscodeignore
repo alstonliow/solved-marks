@@ -1,0 +1,4 @@
+test/**
+icon.svg
+*.vsix
+.DS_Store

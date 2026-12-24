@@ -1,0 +1,68 @@
+{
+  "name": "solved-marks",
+  "displayName": "Solved Marks",
+  "description": "Mark solved problems with a check in the Explorer, and see how many you have solved in each folder.",
+  "version": "0.1.3",
+  "publisher": "local",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "keywords": ["competitive programming", "leetcode", "codeforces", "progress", "explorer"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "extensionKind": ["workspace"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": false
+  },
+  "scripts": { "test": "node --test test/marks.test.js" },
+  "contributes": {
+    "commands": [
+      { "command": "solvedMarks.toggle", "title": "Toggle Solved", "category": "Solved Marks" }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "solvedMarks.toggle",
+          "group": "1_solvedMarks",
+          "when": "resourceScheme == file && !explorerResourceIsFolder && resourceExtname in solvedMarks.extensions"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "solvedMarks.toggle",
+          "group": "1_solvedMarks",
+          "when": "resourceScheme == file && resourceExtname in solvedMarks.extensions"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Solved Marks",
+      "properties": {
+        "solvedMarks.extensions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [
+            ".c", ".cc", ".cpp", ".cxx", ".cs", ".dart", ".go", ".hs", ".ipynb", ".java", ".jl", ".js", ".kt",
+            ".md", ".ml", ".php", ".py", ".r", ".rb", ".rs", ".scala", ".sql", ".swift", ".ts"
+          ],
+          "description": "File types that can be marked and that count as problems."
+        },
+        "solvedMarks.groupBy": {
+          "type": "string",
+          "enum": ["name", "number", "file"],
+          "enumDescriptions": ["Files with the same name: two_sum.cpp and two_sum.md.", "Files with the same leading number: 5_dp.cpp, 5_greedy.cpp and 5_statement.md. Files without a leading number are grouped by name.", "Every file on its own."],
+          "default": "name",
+          "scope": "resource",
+          "description": "Which files in a folder belong to the same problem and are marked together."
+        },
+        "solvedMarks.folderCount": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the number of solved problems next to each folder."
+        }
+      }
+    }
+  }
+}
